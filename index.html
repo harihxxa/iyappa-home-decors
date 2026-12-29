@@ -388,6 +388,28 @@
         <figcaption>TV Unit</figcaption>
       </figure>
 
+      <!-- CNC PORTFOLIO IMAGE PLACEHOLDERS
+           Later, add your real photos to this folder using these exact names:
+           cnc-3d-door.jpg and cnc-2d-door.jpg.
+           Then replace each placeholder block with an img tag. -->
+      <figure class="mason-item cnc-image-placeholder" style="min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#29231a,#111);border:1px solid rgba(198,161,91,.45);">
+        <div style="position:relative;z-index:1;color:#f6f1e7;">
+          <span style="display:block;color:#C6A15B;font-size:34px;margin-bottom:12px;">✧</span>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:22px;">CNC 3D Wooden Door</strong>
+          <small style="display:block;margin-top:9px;color:#c9c1b2;">Your real project photo will be added here</small>
+        </div>
+        <figcaption>CNC 3D Wooden Door</figcaption>
+      </figure>
+
+      <figure class="mason-item cnc-image-placeholder" style="min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(145deg,#29231a,#111);border:1px solid rgba(198,161,91,.45);">
+        <div style="position:relative;z-index:1;color:#f6f1e7;">
+          <span style="display:block;color:#C6A15B;font-size:34px;margin-bottom:12px;">✦</span>
+          <strong style="display:block;font-family:'Playfair Display',serif;font-size:22px;">CNC 2D Plywood Door</strong>
+          <small style="display:block;margin-top:9px;color:#c9c1b2;">Your real project photo will be added here</small>
+        </div>
+        <figcaption>CNC 2D Plywood Door</figcaption>
+      </figure>
+
     </div>
   </div>
 </section>
@@ -466,11 +488,6 @@
       <p>Years of Experience</p>
     </div>
 
-    <div class="stat-item reveal">
-      <span class="stat-num" data-count="98">0</span>
-      <span class="stat-plus">%</span>
-      <p>Client Satisfaction</p>
-    </div>
 
   </div>
 </section>
@@ -655,6 +672,11 @@
       </div>
 
       <div class="field">
+        <input type="email" id="fEmail" name="email" placeholder=" " autocomplete="email">
+        <label for="fEmail">Email Address (Optional)</label>
+      </div>
+
+      <div class="field">
         <select id="fService" name="service" required>
           <option value="" disabled selected></option>
           <option>Home Interior</option>
@@ -686,7 +708,7 @@
         Send Enquiry
       </button>
 
-      <p class="form-note" id="formNote" role="status"></p>
+      <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
 
     </form>
 
