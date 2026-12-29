@@ -556,34 +556,41 @@
     });
   }
 
-  /* ---------- Contact Form - WhatsApp Integration ---------- */
+  
+  /* ---------- Contact Form - Database + WhatsApp Integration ---------- */
 
   const contactForm = document.getElementById('contactForm');
   const formNote = document.getElementById('formNote');
 
   if (contactForm && formNote) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const nameInput = document.getElementById('fName');
-      const phoneInput = document.getElementById('fPhone');
-      const messageInput = document.getElementById('fMsg');
+      const name = document.getElementById('fName')?.value.trim() || '';
+      const phone = document.getElementById('fPhone')?.value.trim() || '';
+      const email = document.getElementById('fEmail')?.value.trim() || '';
+      const service = document.getElementById('fService')?.value.trim() || '';
+      const message = document.getElementById('fMsg')?.value.trim() || '';
 
-      const name = nameInput ? nameInput.value.trim() : '';
-      const phone = phoneInput ? phoneInput.value.trim() : '';
-      const service = serviceSelect
-        ? serviceSelect.value.trim()
-        : '';
-
-      const message = messageInput
-        ? messageInput.value.trim()
-        : '';
+      const submitButton = contactForm.querySelector(
+        'button[type="submit"]'
+      );
 
       if (!name || !phone || !service) {
-        formNote.textContent =
-          'Please fill in all required fields.';
+        formNote.textContent = 'Please fill in all required fields.';
         return;
       }
+
+      const originalButtonText = submitButton
+        ? submitButton.textContent
+        : 'Send Enquiry';
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Submitting...';
+      }
+
+      formNote.textContent = 'Saving your enquiry. Please wait...';
 
       const whatsappMessage = [
         'Hello Iyappa Home Decors!',
@@ -592,6 +599,7 @@
         '',
         'Name: ' + name,
         'Phone: ' + phone,
+        'Email: ' + (email || 'Not provided'),
         'Service: ' + service,
         'Message: ' + (message || 'No additional message'),
         '',
@@ -602,15 +610,78 @@
         'https://wa.me/919442837017?text=' +
         encodeURIComponent(whatsappMessage);
 
-      formNote.textContent =
-        'WhatsApp is opening with your enquiry. Please tap Send to share it with us.';
+      // Open a blank tab immediately to avoid popup blocking
+      const whatsappWindow = window.open('about:blank', '_blank');
 
-      window.open(
-        whatsappURL,
-        '_blank',
-        'noopener,noreferrer'
-      );
+      try {
+        const response = await fetch(
+          'http://localhost:5000/api/enquiries',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              name,
+              phone,
+              email: email || null,
+              service,
+              message
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || 'Unable to save your enquiry.'
+          );
+        }
+
+        formNote.textContent =
+          'Your enquiry has been saved successfully! Opening WhatsApp...';
+
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.href = whatsappURL;
+        } else {
+          const link = document.createElement('a');
+          link.href = whatsappURL;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Click here to send your enquiry on WhatsApp';
+          link.style.display = 'inline-block';
+          link.style.marginTop = '8px';
+          link.style.color = '#C6A15B';
+
+          formNote.textContent =
+            'Your enquiry is saved. Please use this link to send it on WhatsApp: ';
+
+          formNote.appendChild(link);
+        }
+
+        contactForm.reset();
+
+        if (serviceSelect) {
+          serviceSelect.classList.remove('filled');
+        }
+
+      } catch (error) {
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.close();
+        }
+
+        console.error('Enquiry submission error:', error);
+
+        formNote.textContent =
+          error.message ||
+          'Something went wrong. Please try again.';
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalButtonText;
+        }
+      }
     });
   }
-
 })();
