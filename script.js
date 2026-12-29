@@ -615,7 +615,7 @@
 
       try {
         const response = await fetch(
-          'http://localhost:5000/api/enquiries',
+          'https://iyappa-home-decors-api.onrender.com/api/enquiries',
           {
             method: 'POST',
             headers: {
